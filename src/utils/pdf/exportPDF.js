@@ -37,6 +37,28 @@ const drawLabeledText = (doc, label, value, x, y) => {
     note,}) => {
         console.log("EXPORT PDF called");
     const doc = new jsPDF();
+
+    //watermark
+    const addWatermark = (doc, text) => {
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+    
+      doc.saveGraphicsState();
+    
+      doc.setTextColor(200, 200, 200);
+      doc.setFont("Roboto", "bold");
+      doc.setFontSize(40);
+    
+      doc.text(text, pageWidth / 2, pageHeight / 2, {
+        align: "center",
+        angle: 45,
+      });
+    
+      doc.restoreGraphicsState();
+    };
+
+    addWatermark(doc, "DEMO VERSION");
+
     // fonta reģistrācija
       doc.addFileToVFS("Roboto-Regular.ttf", robotoLightFont);
       doc.addFont("Roboto-Regular.ttf", "Roboto", "normal");
